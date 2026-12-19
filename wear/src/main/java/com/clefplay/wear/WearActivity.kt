@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -60,6 +61,21 @@ private fun Field(value: String, hint: String, secret: Boolean, onChange: (Strin
     }
 }
 
+/** A round-cornered list button for the watch (replaces Chip, which did not compile with these Wear libraries). */
+@Composable
+private fun WearRow(title: String, onClick: () -> Unit, subtitle: String? = null, icon: ImageVector? = null, primary: Boolean = false) {
+    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(if (subtitle != null) 56.dp else 44.dp),
+        colors = if (primary) ButtonDefaults.primaryButtonColors() else ButtonDefaults.secondaryButtonColors()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) { Icon(icon, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)) }
+            Column {
+                Text(title, maxLines = 1, fontSize = 13.sp)
+                if (subtitle != null) Text(subtitle, maxLines = 1, fontSize = 10.sp, color = Color(0xFF9AA3B5))
+            }
+        }
+    }
+}
+
 /** Shows a QR code to scan with the phone app. The email form is still there as a fallback. */
 @Composable
 private fun WearLogin() {
@@ -83,7 +99,7 @@ private fun WearLogin() {
             }
         }
         item { Text(status, fontSize = 10.sp, color = Color(0xFF9AA3B5), textAlign = TextAlign.Center) }
-        item { Chip({ manual = true }, label = { Text("Use email", maxLines = 1) }, colors = ChipDefaults.secondaryChipColors()) }
+        item { WearRow("Use email", onClick = { manual = true }) }
     }
 }
 
@@ -96,8 +112,12 @@ private fun WearEmailLogin(onBack: () -> Unit) {
         item { Field(email, "Email", false) { email = it.trim() } }
         item { Field(pw, "Password", true) { pw = it } }
         error?.let { e -> item { Text(e, fontSize = 11.sp, color = Color(0xFFFF8A8A), textAlign = TextAlign.Center) } }
-        item { Chip({ if (!busy) { busy = true; scope.launch { val r = Repo.signIn(email, pw); busy = false; if (!r.ok) error = r.message } } }, label = { Text(if (busy) "Please wait…" else "Log in") }, colors = ChipDefaults.primaryChipColors()) }
-        item { Chip(onBack, label = { Text("Show code", maxLines = 1) }, colors = ChipDefaults.secondaryChipColors()) }
+        item {
+            WearRow(if (busy) "Please wait…" else "Log in", primary = true, onClick = {
+                if (!busy) { busy = true; scope.launch { val r = Repo.signIn(email, pw); busy = false; if (!r.ok) error = r.message } }
+            })
+        }
+        item { WearRow("Show code", onClick = onBack) }
     }
 }
 
@@ -121,25 +141,31 @@ private fun WearApp() {
             screen == "now" -> NowPlaying(ui)
             screen == "genres" -> ScalingLazyColumn(Modifier.fillMaxSize(), state = state) {
                 item { ListHeader { Text("Genres") } }
-                songs.map { it.genre }.distinct().sorted().forEach { g -> item { Chip({ screen = "genre:$g" }, label = { Text(g) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) } }
+                songs.map { it.genre }.distinct().sorted().forEach { g -> item { WearRow(g, onClick = { screen = "genre:$g" }) } }
             }
             list != null -> ScalingLazyColumn(Modifier.fillMaxSize(), state = state) {
                 item { ListHeader { Text(list.first) } }
                 if (list.second.isEmpty()) item { Text("Nothing here yet", fontSize = 12.sp, color = Color(0xFF9AA3B5)) }
                 list.second.forEachIndexed { i, s ->
-                    item { Chip({ PlayerClient.play(list.second, i); screen = "now" }, label = { Text(s.title, maxLines = 1) }, secondaryLabel = { Text(s.artist, maxLines = 1) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
+                    item { WearRow(s.title, subtitle = s.artist, onClick = { PlayerClient.play(list.second, i); screen = "now" }) }
                 }
             }
             else -> ScalingLazyColumn(Modifier.fillMaxSize(), state = state) {
                 item { ListHeader { Text("Clefplay") } }
-                if (ui.item != null) item { Chip({ screen = "now" }, label = { Text("Now playing", maxLines = 1) }, secondaryLabel = { Text(ui.item?.mediaMetadata?.title?.toString().orEmpty(), maxLines = 1) }, icon = { Icon(Icons.Filled.GraphicEq, null) }, colors = ChipDefaults.primaryChipColors(), modifier = Modifier.fillMaxWidth()) }
+                if (ui.item != null) item {
+                    WearRow("Now playing", subtitle = ui.item?.mediaMetadata?.title?.toString().orEmpty(), icon = Icons.Filled.GraphicEq, primary = true, onClick = { screen = "now" })
+                }
                 val rs = resume?.let { r -> songs.firstOrNull { it.id == r.songId } }
-                if (rs != null) item { Chip({ PlayerClient.play(songs, songs.indexOfFirst { it.id == rs.id }.coerceAtLeast(0), resume?.positionMs ?: 0L); screen = "now" }, label = { Text("Continue listening", maxLines = 1) }, secondaryLabel = { Text(rs.title, maxLines = 1) }, icon = { Icon(Icons.Filled.PlayArrow, null) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
-                item { Chip({ screen = "liked" }, label = { Text("Liked songs") }, icon = { Icon(Icons.Filled.Favorite, null) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
-                item { Chip({ screen = "recent" }, label = { Text("Recently played") }, icon = { Icon(Icons.Filled.History, null) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
-                item { Chip({ screen = "genres" }, label = { Text("Genres") }, icon = { Icon(Icons.Filled.LibraryMusic, null) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
-                item { Chip({ screen = "all" }, label = { Text("All songs") }, icon = { Icon(Icons.Filled.QueueMusic, null) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
-                item { Chip({ PlayerClient.stop(); Repo.signOut() }, label = { Text("Log out") }, icon = { Icon(Icons.Filled.Logout, null) }, colors = ChipDefaults.secondaryChipColors(), modifier = Modifier.fillMaxWidth()) }
+                if (rs != null) item {
+                    WearRow("Continue listening", subtitle = rs.title, icon = Icons.Filled.PlayArrow, onClick = {
+                        PlayerClient.play(songs, songs.indexOfFirst { it.id == rs.id }.coerceAtLeast(0), resume?.positionMs ?: 0L); screen = "now"
+                    })
+                }
+                item { WearRow("Liked songs", icon = Icons.Filled.Favorite, onClick = { screen = "liked" }) }
+                item { WearRow("Recently played", icon = Icons.Filled.History, onClick = { screen = "recent" }) }
+                item { WearRow("Genres", icon = Icons.Filled.LibraryMusic, onClick = { screen = "genres" }) }
+                item { WearRow("All songs", icon = Icons.Filled.QueueMusic, onClick = { screen = "all" }) }
+                item { WearRow("Log out", icon = Icons.Filled.Logout, onClick = { PlayerClient.stop(); Repo.signOut() }) }
             }
         }
     }
