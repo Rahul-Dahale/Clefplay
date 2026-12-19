@@ -22,10 +22,10 @@
 
 <br/>
 
-[![Download Mobile App](https://img.shields.io/badge/⬇️%20Mobile%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.apk)
-[![Download Wear OS App](https://img.shields.io/badge/⬇️%20Wear%20OS%20App-Download%20APK-4285F4?style=for-the-badge&logo=wearos&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.Wear.apk)
-[![Download Android TV App](https://img.shields.io/badge/⬇️%20Android%20TV%20App-Download%20APK-FF6F00?style=for-the-badge&logo=androidtv&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.Tv.apk)
-[![Open Web View](https://img.shields.io/badge/🌐%20Web%20View-Launch%20Player-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://your-clefplay-web-url.example.com)
+[![Download Mobile App](https://img.shields.io/badge/⬇️%20Mobile%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Cleafplay.apk)
+[![Download Wear OS App](https://img.shields.io/badge/⬇️%20Wear%20OS%20App-Download%20APK-4285F4?style=for-the-badge&logo=wearos&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay_Wear.apk)
+[![Download Android TV App](https://img.shields.io/badge/⬇️%20Android%20TV%20App-Download%20APK-FF6F00?style=for-the-badge&logo=androidtv&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay_Tv.apk)
+[![Open Web View](https://img.shields.io/badge/🌐%20Web%20View-Launch%20Player-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/blob/main/docs/index.html)
 
 </div>
 
@@ -60,9 +60,9 @@ Built with **Kotlin**, **Jetpack Compose**, **Media3**, and **Supabase**, featur
 Get the latest builds from the [Releases page](https://github.com/Rahul-Dahale/Clefplay/releases/latest) or use the direct links below:
 
 - **📱 Mobile App (Phone & Android Auto):** [Download Mobile APK](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.apk)
-- **⌚ Wear OS App:** [Download Wear OS APK](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.Wear.apk)
-- **📺 Android TV App:** [Download Android TV APK](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.Tv.apk)
-- **🌐 Web View:** [Open Clefplay Web](https://your-clefplay-web-url.example.com) *(replace with your hosted web app / PWA URL)*
+- **⌚ Wear OS App:** [Download Wear OS APK](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay_Wear.apk)
+- **📺 Android TV App:** [Download Android TV APK](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay_Tv.apk)
+- **🌐 Web View:** [Open Clefplay Web](https://github.com/Rahul-Dahale/Clefplay/blob/main/docs/index.html) *(replace with your hosted web app / PWA URL)*
 
 ---
 
