@@ -47,7 +47,14 @@ object Repo {
         app = c.applicationContext; prefs = app.getSharedPreferences("clefplay", Context.MODE_PRIVATE)
         dir = File(app.filesDir, "music").apply { mkdirs() }
         prefs.getString("session", null)?.let { s -> runCatching { val o = JSONObject(s); Api.session = Session(o.getString("a"), o.getString("r"), o.getString("u"), o.getString("e")) } }
-        Api.onSession = { s -> prefs.edit().putString("session", s?.let { JSONObject().put("a", it.access).put("r", it.refresh).put("u", it.userId).put("e", it.email).toString() }).apply(); if (s == null) user.value = null }
+        Api.onSession = { s ->
+            val e = prefs.edit()
+            // "Remember me" off: the session is kept only in memory, so the next launch asks for a login
+            if (s != null && prefs.getBoolean("remember", true)) e.putString("session", JSONObject().put("a", s.access).put("r", s.refresh).put("u", s.userId).put("e", s.email).toString())
+            else e.remove("session")
+            e.apply()
+            if (s == null) user.value = null
+        }
         prefs.getString("user", null)?.let { s -> runCatching { val o = JSONObject(s); user.value = User(o.getString("id"), o.optString("email"), o.optString("name"), o.optBoolean("admin")) } }
         offline.value = prefs.getBoolean("offline", false)
         runCatching { val f = File(app.filesDir, "catalog.json"); if (f.exists()) allSongs.value = parseSongs(JSONArray(f.readText())) }
@@ -57,7 +64,8 @@ object Repo {
     }
 
     // ---------------- account ----------------
-    suspend fun signIn(email: String, password: String): AuthResult = withContext(Dispatchers.IO) {
+    suspend fun signIn(email: String, password: String, remember: Boolean = true): AuthResult = withContext(Dispatchers.IO) {
+        prefs.edit().putBoolean("remember", remember).apply()
         try { val s = Api.signIn(email.trim(), password); startSession(s); AuthResult(true, null) } catch (e: Exception) { AuthResult(false, friendly(e)) }
     }
 
