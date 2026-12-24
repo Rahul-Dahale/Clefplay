@@ -13,8 +13,8 @@
 [![Build APK](https://github.com/Rahul-Dahale/Clefplay/actions/workflows/build.yml/badge.svg)](https://github.com/Rahul-Dahale/Clefplay/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
 
-[![Download Mobile App](https://img.shields.io/badge/⬇️%20Mobile%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/latest/download/Clefplay.apk)
-[![Download Android TV App](https://img.shields.io/badge/⬇️%20Android%20TV%20App-Download%20APK-FF6F00?style=for-the-badge&logo=androidtv&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/latest/download/Clefplay_Tv.apk)
+[![Download Mobile App](https://img.shields.io/badge/⬇️%20Mobile%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay.apk)
+[![Download Android TV App](https://img.shields.io/badge/⬇️%20Android%20TV%20App-Download%20APK-FF6F00?style=for-the-badge&logo=androidtv&logoColor=white)](https://github.com/Rahul-Dahale/Clefplay/releases/download/v0.0.1/Clefplay_tv.apk)
 
 <img src="docs/demo.gif" alt="Animated preview: scrolling Home, then the player" width="260"/>
 
@@ -101,8 +101,6 @@ To find new releases, the app sends your top artists’ names to Apple’s iTune
 - **Playback:** Media3 (ExoPlayer and `MediaLibraryService`)
 - **Networking and images:** OkHttp, Coil, Palette
 - **Sources:** NewPipeExtractor, LRCLIB, iTunes Search
-
-Then add the repository secrets `KEYSTORE_BASE64` (from `base64 -w0 key.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Never commit the key.
 
 ## 📄 License
 
