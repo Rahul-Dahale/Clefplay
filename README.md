@@ -104,4 +104,6 @@ To find new releases, the app sends your top artists’ names to Apple’s iTune
 
 ## 📄 License
 
-The original Clefplay code is MIT (see [LICENSE](LICENSE)).
+The original **Clefplay** code is MIT (see [LICENSE](LICENSE)). NewPipeExtractor is GPL v3, so an APK you share is covered by the GPL v3: share the source code with it (see [LICENSE-GPLv3](LICENSE-GPLv3)).
+
+> **Note:** YouTube’s terms do not allow third-party players. Clefplay is a personal project and is not affiliated with YouTube or Google.
